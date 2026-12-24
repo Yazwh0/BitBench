@@ -141,7 +141,7 @@ import Window="bench\window.bmasm";
         lda bench_general:mouse_y
         sta bench_general:prev_mouse_y
 
-        ldx #bench_general:mouse_x
+        ldx #<bench_general:mouse_x   ; mouse_get wants the zero page address
         jsr mouse_get
         sta bench_general:mouse_buttons
 
