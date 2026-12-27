@@ -6,11 +6,12 @@ public class Create
     [TestMethod]
     public async Task CreateProcess()
     {
-        var (emulator, snapshot) = await X16TestHelper.EmulateTemplateChanges(@"
+        var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";
                 import Process=""..\..\..\..\..\src\bench\process.bmasm"";
+                import Switcher=""..\..\..\..\..\src\bench\switcher.bmasm"";
                 .machine CommanderX16R42
 
                 .org $810
@@ -26,27 +27,25 @@ public class Create
                 sta IEN
                 stz CTRL
 
-                jsr bitbench_memory:initialise
-                jsr bitbench_scheduler:initialise
-                jsr bitbench_process:initialise
+                jsr bench_memory:initialise
+                jsr bench_scheduler:initialise
+                jsr bench_process:initialise
 
                 lda #02 ; main bank is #2
 
                 stp
 
-                jsr bitbench_process:createprocess
+                jsr bench_process:createprocess
                 
                 stp
 
                 ; create procs
                 place code
-                ");
+                ").Run();
 
-        snapshot.Snap();
+        run.Run();
 
-        emulator.Emulate();
-
-        snapshot.Compare()
+        run.Compare()
             .Is(Registers.A, 0x01) // process ID
             .Is(Registers.X, 0x04) // stack block
             .Is(Registers.Y, 0x05) // data block
@@ -59,8 +58,8 @@ public class Create
             .Is(MemoryAreas.BankedRam, 0x01a406, 4) // block 4 is stack block
             .Is(MemoryAreas.BankedRam, 0x01a407, 5) // block 5 is data block
             // temp variables
-            .CanChange(MemoryAreas.BankedRam, 0x01a306, 0x01a307) // temp variables
-            .CanChange(MemoryAreas.Ram, 0xd8, 0xdb) // ZP temp variables
+            .CanChange("bench_process:offset", 2) // temp variables
+            .CanChange("bench_zp:scratch") // ZP temp variables
             .IgnoreNumericCpuFlags()
             .IgnoreVia()
             .IgnoreVera()
