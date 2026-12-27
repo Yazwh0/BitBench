@@ -69,7 +69,7 @@ section code
         stz realtime_index
         stz process_index
 
-        lda #$0f
+        lda #$10                                    ; every slot gets one check a frame
         sta realtime_count
         sta process_count
 
@@ -117,12 +117,15 @@ section code
         
         lda realtime_index                          ; need to invert to get countdown, this doesn't get reset each frame
         and #$0f
-        ldy realtime_count                          ; counter to ensure we only do 16 checks per frame
 
         clc
         rol                                         ; convert A to index into scheduler
         rol
         tax        
+
+        ldy realtime_count                          ; counter to ensure we only do 16 checks per frame
+        beq not_found
+
         .loop:
         dey                                         ; any more?
 
@@ -166,7 +169,6 @@ section code
         txa                                        ; if its not found then the index won't change
         ror
         ror
-        inc
         and #$0f
         sta realtime_index                         ; keep the index for next time
  
@@ -178,15 +180,17 @@ section code
 
         lda process_index                           ; get index
         and #$0f
-        ldy process_count
-
-        beq +no_process
 
         clc
         rol
         rol
         tax
+
+        ldy process_count
+        beq +no_process
+
         .loop:
+        dey
 
         lda scheduler_data + Required, x         ; realtime?
         beq +end_loop
@@ -206,7 +210,6 @@ section code
 
         cpy #0
         beq no_process
-        dey                                      
 
         jmp -loop
 
@@ -235,7 +238,6 @@ section code
         txa
         ror
         ror
-        inc
         and #$0f
         sta process_index
 
@@ -250,7 +252,7 @@ section code
 
         stz state
 
-        lda #$0f
+        lda #$10                                    ; every slot gets one check a frame
         sta realtime_count
         sta process_count
 
