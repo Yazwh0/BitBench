@@ -8,8 +8,8 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="BitMagic.X16Emulator" Version="0.1.140" />
-    <PackageReference Include="BitMagic.X16Emulator.TestHelper" Version="0.1.140" />
+    <PackageReference Include="BitMagic.X16Emulator" Version="0.1.141" />
+    <PackageReference Include="BitMagic.X16Emulator.TestHelper" Version="0.1.141" />
     <PackageReference Include="Microsoft.CodeAnalysis" Version="4.7.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.0.2" />
