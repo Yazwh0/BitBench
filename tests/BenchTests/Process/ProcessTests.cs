@@ -6,7 +6,7 @@ public class Create
     [TestMethod]
     public async Task CreateProcess()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";

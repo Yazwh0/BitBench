@@ -6,7 +6,7 @@ public class Initialise
     [TestMethod]
     public async Task EnableProcess()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";
@@ -62,7 +62,7 @@ public class Initialise
     [TestMethod]
     public async Task Reset()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";
@@ -120,7 +120,7 @@ public class Initialise
     [TestMethod]
     public async Task ResetGet()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";

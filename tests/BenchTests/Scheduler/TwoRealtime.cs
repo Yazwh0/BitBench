@@ -6,7 +6,7 @@ public class TwoRealtime
     [TestMethod]
     public async Task Get()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";
@@ -78,7 +78,7 @@ public class TwoRealtime
     [TestMethod]
     public async Task GetGet()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";
@@ -151,7 +151,7 @@ public class TwoRealtime
     [TestMethod]
     public async Task GetGetGet()
     {
-        var run = await X16Test.Template(@"
+        using var run = await X16Test.Template(@"
                 import Globals=""..\..\..\..\..\src\bench\globals.bmasm"";
                 import Scheduler=""..\..\..\..\..\src\bench\scheduler.bmasm"";
                 import Memory=""..\..\..\..\..\src\bench\memory.bmasm"";
